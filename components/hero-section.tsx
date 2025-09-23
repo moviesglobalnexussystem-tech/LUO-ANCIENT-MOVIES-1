@@ -54,10 +54,13 @@ export function HeroSection() {
           <div className="flex items-center gap-4 text-gray-300 mb-3 text-xs md:text-sm">
             {slide.link && <span className="underline cursor-pointer" onClick={() => router.push(slide.link)}>Go to Link</span>}
           </div>
-          <Button className="bg-red-600 hover:bg-red-700 text-white" onClick={() => slide.link && router.push(slide.link)}>
-            <Play className="w-4 h-4 mr-2" />
-            Watch Now
-          </Button>
+          <div className="flex items-center gap-4 mb-4">
+            <Button className="bg-red-600 hover:bg-red-700 text-white" onClick={() => slide.link && router.push(slide.link)}>
+              <Play className="w-4 h-4 mr-2" />
+              Watch Now
+            </Button>
+          </div>
+          {/* Download App icon removed from hero section */}
         </div>
 
         <Button

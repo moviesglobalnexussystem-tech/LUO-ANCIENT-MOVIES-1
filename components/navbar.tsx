@@ -67,6 +67,16 @@ export function Navbar() {
                         onError={e => (e.currentTarget.src = "/placeholder-user.jpg")}
                       />
                     </Link>
+                    <button
+                      className="ml-2 px-3 py-1 rounded bg-gray-800 text-yellow-400 hover:bg-yellow-400 hover:text-black text-sm font-medium border border-yellow-400 transition-colors"
+                      onClick={() => {
+                        import('firebase/auth').then(({ getAuth, signOut }) => {
+                          signOut(getAuth());
+                        });
+                      }}
+                    >
+                      Logout
+                    </button>
                   </>
                 ) : (
                   <Link
@@ -91,11 +101,17 @@ export function Navbar() {
             </div>
 
             <div className="hidden md:flex items-center space-x-4">
-              <Link href="/download-app">
-                <Button className="bg-gradient-to-r from-yellow-400 to-red-500 hover:from-yellow-500 hover:to-red-600 text-black font-semibold">
-                  📱 Download App
-                </Button>
-              </Link>
+                <Link href="/download-app" className="flex items-center" title="Download App">
+                  <img
+                    src="/download-apk-icon.png"
+                    alt="Download App"
+                    width="20"
+                    height="20"
+                    style={{ minWidth: 16, minHeight: 16, maxWidth: 20, maxHeight: 20, display: 'inline-block' }}
+                    className="ml-2"
+                    onError={e => { e.currentTarget.style.display = 'none'; e.currentTarget.insertAdjacentHTML('afterend', '<span style=\'font-size:18px;vertical-align:middle;\'>📱</span>'); }}
+                  />
+                </Link>
             </div>
 
             {/* Mobile menu button */}
@@ -147,10 +163,15 @@ export function Navbar() {
                     className="pl-10 bg-black/40 border-gray-600 text-white placeholder-gray-400"
                   />
                 </div>
-                <Link href="/download-app">
-                  <Button className="w-full bg-gradient-to-r from-yellow-400 to-red-500 hover:from-yellow-500 hover:to-red-600 text-black font-semibold">
-                    📱 Download App
-                  </Button>
+                <Link href="/download-app" className="inline-block" title="Download App">
+                  <img
+                    src="/download-apk-icon.png"
+                    alt="Download App"
+                    width="18"
+                    height="18"
+                    style={{ minWidth: 14, minHeight: 14, maxWidth: 18, maxHeight: 18, display: 'inline-block' }}
+                    onError={e => { e.currentTarget.style.display = 'none'; e.currentTarget.insertAdjacentHTML('afterend', '<span style=\'font-size:16px;vertical-align:middle;\'>📱</span>'); }}
+                  />
                 </Link>
 
                 {/* Auth links for mobile */}

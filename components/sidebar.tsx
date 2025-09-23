@@ -76,11 +76,7 @@ export function Sidebar() {
           </div>
         </div>
 
-        <a href="/download-app" className="block">
-          <Button className="w-full mt-4 bg-yellow-500 hover:bg-yellow-600 text-black font-semibold">
-            📱 Download App
-          </Button>
-        </a>
+        {/* Download App button removed from sidebar */}
       </div>
     </div>
   )
